@@ -13,7 +13,8 @@
 if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
 document.documentElement.setAttribute('data-theme',t);
 var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-if(!n||n.type!=='back_forward')document.documentElement.className='intro'})();
+var back=n&&(n.type==='back_forward'||n.type==='navigate'&&document.referrer.indexOf(location.origin+'/')===0);
+if(!back)document.documentElement.className='intro'})();
 </script>
 <style>
 /* Colours come from the university logo: navy ink, sun yellow */
