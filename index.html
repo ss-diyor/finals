@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yakuniy nazorat</title>
+<meta name="description" content="Yakuniy nazorat fanlari bo‘yicha onlayn testlar">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('fn-theme')}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<style>
+/* Colours come from the university logo: navy ink, sun yellow */
+:root{--bg:#fff;--ink:#171c4f;--mu:#5b5f80;--ln:#d5d7e3;--btn:#171c4f;--btnT:#fff;--sun:#f9dc1c;--sunT:#171c4f}
+:root[data-theme="dark"]{--bg:#0d1030;--ink:#f3f4fb;--mu:#a5a9c9;--ln:#2d3261;--btn:#f3f4fb;--btnT:#171c4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1080px;margin:0 auto;padding:24px 32px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top img{display:block;width:56px;height:56px}
+.set{display:flex;align-items:center;gap:4px}
+.set button{min-width:44px;height:44px;padding:0 8px;border:0;background:none;color:var(--mu);font:inherit;font-size:.95rem;cursor:pointer}
+.set button:hover{color:var(--ink)}
+.set [aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:7px}
+#bTheme{display:grid;place-items:center;width:44px;padding:0;margin:0 -10px 0 8px;color:var(--ink)}
+#bTheme svg{grid-area:1/1;width:24px;height:24px;transition:transform .35s ease,opacity .2s}
+#bTheme .sun{color:var(--sun)}
+:root[data-theme="light"] #bTheme .sun,:root[data-theme="dark"] #bTheme .moon{opacity:0;transform:rotate(-60deg) scale(.5)}
+h1{margin:72px 0 40px;font-size:clamp(2.6rem,8vw,5rem);line-height:1;font-weight:700;letter-spacing:-.035em}
+ul{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+li{border-bottom:1px solid var(--ln)}
+.s{display:grid;grid-template-columns:minmax(0,1fr) 184px auto;align-items:center;gap:8px 32px;padding:26px 0;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.s h2{margin:0;font-size:1.6rem;line-height:1.2;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.n,.r small{color:var(--mu);font-size:.95rem}.n{margin-top:4px}
+.r{font-variant-numeric:tabular-nums;color:var(--mu);font-size:.95rem}
+.r b{display:block;color:var(--ink);font-size:1.6rem;line-height:1.2;font-weight:600;letter-spacing:-.015em}.r small{display:block;margin-top:4px}
+.go{display:block;padding:13px 22px;border-radius:4px;background:var(--btn);color:var(--btnT);font-weight:600;white-space:nowrap;transition:background-color .15s,color .15s}
+@media(hover:hover){.s:hover .go{background:var(--sun);color:var(--sunT)}}
+.s:active .go{background:var(--sun);color:var(--sunT)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+:root[data-theme="light"] a:focus-visible,:root[data-theme="light"] button:focus-visible{outline-color:var(--ink)}
+@media(max-width:720px){
+ .w{padding:16px 20px 48px}.top img{width:48px;height:48px}
+ h1{margin:40px 0 28px}
+ .s{grid-template-columns:minmax(0,1fr) auto;gap:18px 16px;padding:22px 0}
+ .s>div:first-child{grid-column:1/-1}.s h2{font-size:1.35rem}.r b{font-size:1.35rem}.r small{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.go,#bTheme svg{transition:none}}
+</style></head><body><div class="w">
+<div class="top"><img src="favicon.png" alt="" width="56" height="56">
+<div class="set"><button type="button" data-lang="uz" lang="uz" aria-label="O‘zbekcha">UZ</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" id="bTheme"><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.6A8.8 8.8 0 0 1 9.4 3.4a.6.6 0 0 0-.8-.7 9.8 9.8 0 1 0 12.7 12.7.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor" stroke="none"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button></div></div>
+<main><h1 id="title"></h1><ul id="list"></ul></main>
+</div>
+<script>
+/* ===================== FANLAR RO‘YXATI =====================
+   Yangi fan qo‘shish: pastdagi { ... }, qatoridan nusxa olib, qiymatlarini o‘zgartiring.
+   url   - sayt manzili
+   uz/en - fan nomi (o‘zbekcha / inglizcha)
+   count - savollar soni
+   db    - natijalar saqlanadigan kalit (fan sayti kodidagi '...-db')     */
+const SUBJECTS=[
+ {url:'https://ss-diyor.github.io/nki-final/',uz:'Nutq ko‘nikmalari integratsiyasi',en:'Integration of Speaking Skills',count:200,db:'fe-db'},
+ {url:'https://ss-diyor.github.io/taa-final/',uz:'Til aspektlari amaliyoti',en:'Practice of Language Aspects',count:250,db:'taa-db'},
+ {url:'https://ss-diyor.github.io/practical-russian-language-final/',uz:'Amaliy rus tili',en:'Practical Russian',count:220,db:'rt-db'},
+ {url:'https://ss-diyor.github.io/media-literacy-final/',uz:'Mediasavodxonlik va axborot madaniyati',en:'Media Literacy and Information Culture',count:299,db:'ms-db'},
+];
+/* =========================================================== */
+const T={
+ uz:{title:'Yakuniy nazorat',q:'{0} ta savol',best:'eng yaxshi natija',none:'Hali ishlanmagan',go:'Testga o‘tish',dark:'Qorong‘i mavzu',light:'Yorug‘ mavzu'},
+ en:{title:'Final exams',q:'{0} questions',best:'best result',none:'Not attempted yet',go:'Open test',dark:'Dark theme',light:'Light theme'}};
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('fn-lang')==='en'?'en':'uz';
+const t=(k,...a)=>T[lang][k].replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Best result of the active profile on a subject's site (same address, so the same localStorage) */
+function best(key){try{const d=JSON.parse(store.get(key)||'null'),p=d&&d.profiles.find(x=>x.id===d.active);
+ const h=(p&&p.history||[]).map(r=>r.p).filter(Number.isFinite);return h.length?Math.max(...h):null}catch(e){return null}}
+function draw(){const root=document.documentElement;
+ root.lang=lang;document.title=t('title');$('title').textContent=t('title');
+ $('bTheme').title=t(root.dataset.theme==='dark'?'light':'dark');$('bTheme').setAttribute('aria-label',$('bTheme').title);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('list').innerHTML=SUBJECTS.map(x=>{const r=best(x.db);
+  return `<li><a class="s" href="${esc(x.url)}"><div><h2>${esc(x[lang])}</h2><div class="n">${t('q',x.count)}</div></div>
+  <div class="r">${r===null?t('none'):`<b>${r}%</b><small>${t('best')}</small>`}</div><span class="go">${t('go')}</span></a></li>`}).join('')}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set('fn-lang',lang);draw()});
+$('bTheme').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;store.set('fn-theme',n);draw()};
+window.addEventListener('pageshow',e=>{if(e.persisted)draw()});  /* refresh the results after pressing Back */
+draw();
+</script></body></html>
